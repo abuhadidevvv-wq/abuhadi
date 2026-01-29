@@ -1,0 +1,82 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABUHADI</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('https://i.pinimg.com/originals/b3/71/45/b3714588ffe07e876b681fbf481bc9f8.gif') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ec20;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+        }
+        .image-container img {
+            width: 750px; 
+            height: auto;
+            border: 2px solid #00ec20; 
+            border-radius: 15px;
+            box-shadow: 0 0 15px #00ec20; 
+        }
+        .info {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #00ec20; 
+            text-shadow: 0px 0px 8px #00ec20, 0px 0px 15px #00ec20, 0px 0px 25px #00ec20; 
+            letter-spacing: 4.5px; 
+            white-space: pre-wrap;
+        }
+        .text {
+            margin-top: 20px;
+            font-size: 3em; 
+            color: #00ec20; 
+            text-shadow: 0px 0px 8px #00ec20, 0px 0px 15px #00ec20, 0px 0px 25px #00ec20; 
+            letter-spacing: 4.5px; 
+        }
+    </style>
+</head>
+<body>
+<iframe 
+  width="100%" 
+  height="166" 
+  scrolling="no" 
+  frameborder="no" 
+  allow="autoplay"
+  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/user-815313245/441_hq-m4a&auto_play=true&loop=true&show_user=false&show_teaser=false">
+</iframe>
+
+    <div class="image-container">
+        <img src="https://i.pinimg.com/736x/a9/0a/df/a90adf2ab4a59f6951b3710a0da4b17a.jpg" alt="Discord Image">
+    </div>
+     <div class="text">@hack2d by #ABUHADI 
+     </div>
+    <div class="info" id="ip-info">
+        <strong>IP: <span id="ip"></span></strong><br>
+        <span><strong>City:</strong> <span id="city"></span></span><br>
+        <span><strong>Region:</strong> <span id="region"></span></span><br>
+        <span><strong>Country:</strong> <span id="country"></span></span><br>
+        <span><strong>Location:</strong> <span id="loc"></span></span><br>
+        <span><strong>Organization:</strong> <span id="org"></span></span><br>
+        <span><strong>Timezone:</strong> <span id="timezone"></span></span>
+    </div>
+    <div class="text">GG : ABUHADI IS HERE </div>
+
+    <script>
+         fetch('https://ipinfo.io/json')
+        .then(response => response.json())
+        .then(data => {
+            delete data.readme;
+            const infoDiv = document.getElementById('ip-info');
+            infoDiv.textContent = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>
